@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerraLab — Live Environment Dashboard</title>
+  <meta name="description"
+    content="TerraLab portable science lab dashboard for monitoring water, soil, and air quality in real-time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="chart.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ─── Animated Background Particles ─── -->
+  <div class="bg-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header__logo">
+      <!-- Leaf Icon -->
+      <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20c4 0 8.68-3.88 9-12Z" />
+        <path d="M6 15a3.5 3.5 0 0 0 5-3c0-2-1-3-3-3" />
+      </svg>
+      <h1>TerraLab<span class="header__subtitle">Live Environment Dashboard</span></h1>
+    </div>
+    <div class="header__status">
+      <span class="pulse-dot"></span>
+      <span id="connectionStatus">Connecting…</span>
+    </div>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- ═══════════════  LIVE READINGS  ═══════════════ -->
+    <section class="section" aria-labelledby="readings-title">
+      <h2 id="readings-title" class="section__title">
+        <svg class="section__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        Live Readings
+      </h2>
+
+      <div class="cards">
+
+        <!-- WATER QUALITY CARD -->
+        <article class="card card--water">
+          <div class="card__header">
+            <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22a7 7 0 0 0 7-7c0-5-7-13-7-13S5 10 5 15a7 7 0 0 0 7 7Z" />
+            </svg>
+            <h3>Water Quality</h3>
+          </div>
+          <div class="card__body">
+            <div class="metric">
+              <span class="metric__label">Temperature</span>
+              <span class="metric__value" id="valTemp">--</span>
+              <span class="metric__unit">°C</span>
+            </div>
+            <div class="metric">
+              <span class="metric__label">pH</span>
+              <span class="metric__value" id="valPH">--</span>
+              <span class="metric__unit">raw</span>
+            </div>
+            <div class="metric">
+              <span class="metric__label">TDS</span>
+              <span class="metric__value" id="valTDS">--</span>
+              <span class="metric__unit">raw</span>
+            </div>
+            <div class="metric">
+              <span class="metric__label">Turbidity</span>
+              <span class="metric__value" id="valTurbidity">--</span>
+              <span class="metric__unit">raw</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SOIL HEALTH CARD -->
+        <article class="card card--soil">
+          <div class="card__header">
+            <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 22 16 8" />
+              <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+              <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+              <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+              <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" />
+              <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />
+              <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />
+              <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />
+            </svg>
+            <h3>Soil Health</h3>
+          </div>
+          <div class="card__body">
+            <div class="metric metric--large">
+              <span class="metric__label">Soil Sensor 1</span>
+              <span class="metric__value" id="valSoil1">--</span>
+              <span class="metric__unit">%</span>
+            </div>
+            <div class="metric metric--large">
+              <span class="metric__label">Soil Sensor 2</span>
+              <span class="metric__value" id="valSoil2">--</span>
+              <span class="metric__unit">%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- AIR QUALITY CARD -->
+        <article class="card card--air">
+          <div class="card__header">
+            <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
+              <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
+              <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
+            </svg>
+            <h3>Air Quality</h3>
+          </div>
+          <div class="card__body">
+            <div class="metric metric--large">
+              <span class="metric__label">MQ-135</span>
+              <span class="metric__value" id="valMQ135">--</span>
+              <span class="metric__unit">raw</span>
+            </div>
+            <div class="metric metric--large">
+              <span class="metric__label">MQ-7</span>
+              <span class="metric__value" id="valMQ7">--</span>
+              <span class="metric__unit">raw</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════  DATA TRENDS (GRAPHS)  ═══════════════ -->
+    <section class="section" aria-labelledby="trends-title">
+      <h2 id="trends-title" class="section__title">
+        <svg class="section__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+        Data Trends
+      </h2>
+
+      <div class="charts">
+        <div class="chart-card">
+          <h4 class="chart-card__title">Water Temperature History</h4>
+          <div class="chart-card__canvas-wrap">
+            <canvas id="chartWater"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h4 class="chart-card__title">Soil Moisture Comparison</h4>
+          <div class="chart-card__canvas-wrap">
+            <canvas id="chartSoil"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h4 class="chart-card__title">Air Quality Trends</h4>
+          <div class="chart-card__canvas-wrap">
+            <canvas id="chartAir"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>TerraLab — Portable Science Laboratory &middot; Woxsen University</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
