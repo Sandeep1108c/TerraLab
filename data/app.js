@@ -157,7 +157,7 @@ const chartAir = new Chart(ctxAir, {
     labels: history.labels,
     datasets: [
       {
-        label: "MQ-135",
+        label: "MQ-135 (ppm)",
         data: history.mq135,
         borderColor: "#c084fc",
         backgroundColor: gradient(ctxAir, "rgba(192,132,252,1)", 0.25),
@@ -170,7 +170,7 @@ const chartAir = new Chart(ctxAir, {
         fill: true,
       },
       {
-        label: "MQ-7",
+        label: "MQ-7 (ppm)",
         data: history.mq7,
         borderColor: "#fb923c",
         backgroundColor: gradient(ctxAir, "rgba(251,146,60,1)", 0.15),
@@ -197,15 +197,6 @@ const chartAir = new Chart(ctxAir, {
 // ┌──────────────────────────────────────────────┐
 // │  HELPER FUNCTIONS                            │
 // └──────────────────────────────────────────────┘
-
-/**
- * Convert raw analog soil value (0–4095 for ESP32 12-bit ADC) to percentage.
- * Higher analog value = drier soil, so we invert.
- */
-function soilToPercent(raw) {
-  const clamped = Math.max(0, Math.min(4095, raw));
-  return ((4095 - clamped) / 4095 * 100).toFixed(1);
-}
 
 /**
  * Push a value into an array, keeping at most MAX_POINTS entries.
@@ -240,25 +231,21 @@ async function fetchData() {
     const res = await fetch(DATA_URL);
     const data = await res.json();
 
-    // ── Update live readings ──
+    // ── Update live readings (values arrive pre-calibrated from ESP32) ──
     setMetric(dom.temp, data.temp.toFixed(1));
-    setMetric(dom.ph, data.ph);
-    setMetric(dom.tds, data.tds);
-    setMetric(dom.turbidity, data.turbidity);
-
-    const s1 = soilToPercent(data.soil1);
-    const s2 = soilToPercent(data.soil2);
-    setMetric(dom.soil1, s1);
-    setMetric(dom.soil2, s2);
-
-    setMetric(dom.mq135, data.mq135);
-    setMetric(dom.mq7, data.mq7);
+    setMetric(dom.ph, data.ph.toFixed(2));
+    setMetric(dom.tds, data.tds.toFixed(1));
+    setMetric(dom.turbidity, data.turbidity.toFixed(1));
+    setMetric(dom.soil1, data.soil1.toFixed(1));
+    setMetric(dom.soil2, data.soil2.toFixed(1));
+    setMetric(dom.mq135, data.mq135.toFixed(1));
+    setMetric(dom.mq7, data.mq7.toFixed(1));
 
     // ── Update history arrays ──
     pushCapped(history.labels, timeLabel());
     pushCapped(history.temp, data.temp);
-    pushCapped(history.soil1, parseFloat(s1));
-    pushCapped(history.soil2, parseFloat(s2));
+    pushCapped(history.soil1, data.soil1);
+    pushCapped(history.soil2, data.soil2);
     pushCapped(history.mq135, data.mq135);
     pushCapped(history.mq7, data.mq7);
 
